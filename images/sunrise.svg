@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Sunrise over mountains">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc978"/>
+      <stop offset="1" stop-color="#ff8a4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="400" cy="290" r="90" fill="#fff0b0"/>
+  <polygon points="0,600 0,340 130,255 260,380 400,290 540,400 660,300 800,420 800,600" fill="#5a3c32"/>
+  <polygon points="0,600 0,420 160,350 320,440 480,360 640,450 800,380 800,600" fill="#3a241d"/>
+  <polygon points="0,600 0,480 200,420 400,500 600,430 800,500 800,600" fill="#241611"/>
+</svg>
