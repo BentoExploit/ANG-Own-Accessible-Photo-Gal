@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Desert dunes">
+  <defs>
+    <linearGradient id="dunes" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#facd82"/>
+      <stop offset="1" stop-color="#d79650"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#dunes)"/>
+  <circle cx="640" cy="120" r="60" fill="#fff5c8"/>
+  <path d="M0,600 L0,420 Q200,320 400,400 T800,360 L800,600 Z" fill="#cd9155"/>
+  <path d="M0,600 L0,470 Q250,380 500,460 T800,430 L800,600 Z" fill="#b4784a"/>
+  <path d="M0,600 L0,520 Q300,440 600,510 T800,490 L800,600 Z" fill="#96604a"/>
+</svg>
