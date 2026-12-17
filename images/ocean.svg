@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ocean waves">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8cc8eb"/>
+      <stop offset="1" stop-color="#1659c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sea)"/>
+  <path d="M0,320 Q100,290 200,320 T400,320 T600,320 T800,320" fill="none" stroke="#e6f5ff" stroke-width="6" opacity="0.9"/>
+  <path d="M0,370 Q100,340 200,370 T400,370 T600,370 T800,370" fill="none" stroke="#dcefff" stroke-width="5" opacity="0.75"/>
+  <path d="M0,420 Q100,390 200,420 T400,420 T600,420 T800,420" fill="none" stroke="#cfe6fb" stroke-width="6" opacity="0.7"/>
+  <path d="M0,470 Q100,440 200,470 T400,470 T600,470 T800,470" fill="none" stroke="#c2ddfa" stroke-width="6" opacity="0.8"/>
+  <path d="M0,520 Q100,490 200,520 T400,520 T600,520 T800,520" fill="none" stroke="#b5d4f8" stroke-width="7" opacity="0.85"/>
+  <path d="M0,570 Q100,540 200,570 T400,570 T600,570 T800,570" fill="none" stroke="#a8cbf6" stroke-width="8" opacity="0.9"/>
+</svg>
