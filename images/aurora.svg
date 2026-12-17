@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Aurora over snow hills">
+  <defs>
+    <linearGradient id="polar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060a1e"/>
+      <stop offset="1" stop-color="#02040c"/>
+    </linearGradient>
+    <linearGradient id="rib1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3cc88c" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#3cc88c" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#2a9fd4" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="rib2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#46e6a0" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#46e6a0" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#3cc88c" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#polar)"/>
+  <circle cx="660" cy="80" r="30" fill="#f0f0d8"/>
+  <path d="M60,60 Q160,120 240,240 T420,200 Q520,280 600,150 T740,220 L740,40 Q600,90 480,50 T300,110 Q160,60 60,60 Z" fill="url(#rib1)" filter="url(#soft)"/>
+  <path d="M120,100 Q220,180 300,260 T500,240 Q580,320 680,200 T780,260 L780,80 Q680,130 560,90 T380,140 Q240,100 120,100 Z" fill="url(#rib2)" filter="url(#soft)"/>
+  <path d="M0,600 L0,470 Q140,430 260,460 T480,510 Q620,540 800,470 L800,600 Z" fill="#e5ecf2"/>
+  <path d="M0,600 L0,540 Q200,520 400,550 T800,520 L800,600 Z" fill="#f4f8fc"/>
+</svg>
