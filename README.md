@@ -1,56 +1,56 @@
 # Accessible Interactive Photo Gallery (ANG_Own Accessible_Photo Gal)
 
-A single-file, dependency-free accessible photo gallery built for the final
-course project.
+Final course project — built on top of the earlier **Interactive Photo Gallery**
+homework (`upDate()` / `unDo()` display-area pattern), now upgraded for
+accessibility and keyboard support.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | The whole site: 6 `<figure>` elements with alt text, CSS, and all JavaScript event handlers |
-| `images/` | Six SVG photos used by the gallery |
+| `index.html` | Page structure: `#image` display area + six `<img class="preview">` thumbnails with alt text and event handlers |
+| `gallery.js` | `upDate()` / `unDo()` (from the earlier homework) + new `addTabFocus()` for the onload event |
+| `style.css` | Styling from the original gallery, adapted for six thumbnails |
+| `images/` | Six SVG scene photos (sunrise, ocean, forest, city, desert, aurora) |
 | `README.md` | This file |
 
-## Features (assignment checklist)
+## Assignment checklist
 
-- **Six images** — each in a `<figure>` with descriptive **alternative text** and a `<figcaption>`.
-- **Mouse events (kept from earlier homework)** — `onmouseover="addGlow(event)"` and `onmouseleave="removeGlow(event)"` on every figure; the `glow` class scales the figure and adds a blue glow.
-- **Keyboard events (new)** — `onfocus="addFocus(event)"` and `onblur="removeFocus(event)"` on every figure, following the same inline-handler pattern; the `focused` class adds a high-contrast orange outline.
-- **`onload` listener** — `<body onload="addTabFocus()">` runs once when the page finishes loading.
-- **`addTabFocus()` function** — logs to the console ("onload event fired…"), grabs all `<figure>` elements with `getElementsByTagName("figure")`, and uses a **for loop** to `setAttribute("tabindex", "0")` on each one so keyboard users can Tab to every photo.
-- **`console.log` messages** in every handler so you can watch each event fire in the browser DevTools console.
+- **Six images**, each with descriptive **alternative text** (hover or Tab to one — its alt text is what appears in the display area).
+- **Mouse events kept** — `onmouseover="upDate(this)"` and `onmouseleave="unDo()"` on every image.
+- **Keyboard events added** — `onfocus="upDate(this)"` and `onblur="unDo()"` on every image, same pattern.
+- **`onload` listener** — `<body onload="addTabFocus()">`.
+- **`addTabFocus()`** — `console.log` message proving the event fired, then a **for loop** over every image adding `tabindex="0"` (tabindex is *not* hardcoded in the HTML — JavaScript adds it on page load, as required).
+- **`console.log` in every function** so you can watch each event trigger in DevTools.
 
-## How to run locally
+## Run locally
 
-Keep `index.html` and the `images/` folder together, then either:
+Keep all files together in this folder, then double-click `index.html`, or run
+`python3 -m http.server 8000` and open http://localhost:8000
 
-- double-click `index.html`, or
-- from this folder run `python3 -m http.server 8000` and open http://localhost:8000
+## Test
 
-## How to test
+- **Mouse:** hover a thumbnail → its alt text + image appear in the display area; move away → it resets.
+- **Keyboard:** press `Tab` → each image gets the orange focus outline in order; the display area updates exactly like a hover; `Shift + Tab` reverses.
+- **Console:** open DevTools (F12) → you should see the `onload` message immediately, then logs for every hover/focus.
 
-- **Mouse:** hover a photo → it glows and scales up; move away → it resets.
-- **Keyboard:** press `Tab` repeatedly → each figure gets an orange focus outline in order; `Shift + Tab` goes backward; the outline clears on blur.
-- **Console:** open DevTools (F12) → Console — you should see the `onload` message immediately, then a log line for every hover/focus event.
+## Validate (screenshot clean results for submission)
 
-## Validation steps (submit screenshots of clean results)
+1. **W3C Markup Validation Service** — https://validator.w3.org/
+2. **WAVE** — https://wave.webaim.org/
+3. **aXe DevTools** — browser extension scan
 
-1. **W3C Markup Validation Service** — https://validator.w3.org/ (upload file or paste markup). Expect: "Document checking completed. No errors or warnings."
-2. **WAVE** — https://wave.webaim.org/ or the browser extension. Expect: 0 errors, 0 contrast errors.
-3. **aXe DevTools** — browser extension → scan the page. Expect: 0 violations.
+## Host
 
-## Hosting
+Merge the PR, then **Settings → Pages → Deploy from branch → main → root**.
+Live at `https://hercang.github.io/ANG-Own-Accessible-Photo-Gal/`
 
-Publish with **GitHub Pages** (Settings → Pages → deploy from branch, root),
-or drag the folder into **Netlify Drop** (https://app.netlify.com/drop). Both
-are free and host static HTML instantly.
+## Peer review — expected issues to look for
 
-## Peer review notes — common mistakes to look for
-
-- Missing `alt` attribute on one or more images (WAVE/aXe flag this as an error).
-- Alt text that is empty, vague ("image", "photo"), or duplicates the caption verbatim instead of describing the picture.
-- Skipping heading levels (e.g., `<h1>` followed by `<h3>`) — flagged by validators and WAVE.
-- Missing `<title>` in the `<head>` — flagged by W3C validator.
-- Using `tabindex` values greater than 0 (breaks natural tab order); `tabindex="0"` is the correct accessible value.
-- Forgetting the `onload` handler, or adding `tabindex` before the page loads (i.e., not inside a load event / at the end of body).
-- Focus handlers attached but `tabindex` never added — keyboard focus then never reaches the figures.
+- Missing or vague `alt` attributes ("image", "photo", or empty).
+- `tabindex` hardcoded in the HTML instead of added by the onload function.
+- Skipped heading levels (`<h1>` followed by `<h3>`).
+- Missing `<title>` in `<head>`.
+- `tabindex` values greater than 0, which break the natural tab order.
+- Mouse handlers without matching keyboard handlers (`onfocus`/`onblur`).
+- Event handlers present but no `console.log` to prove they fire.

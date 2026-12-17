@@ -1,167 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Accessible Interactive Photo Gallery</title>
-  <style>
-    body {
-      font-family: Georgia, "Times New Roman", serif;
-      margin: 0;
-      padding: 2em 1em;
-      background-color: #1c1f26;
-      color: #f2f2f2;
-      text-align: center;
-    }
-
-    header p {
-      color: #c9c9c9;
-      max-width: 42em;
-      margin: 0.5em auto 2em;
-    }
-
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 2em;
-      max-width: 1150px;
-      margin: 0 auto;
-    }
-
-    figure {
-      margin: 0;
-      width: 320px;
-      background-color: #2a2f3a;
-      padding: 1em;
-      border-radius: 8px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    figure img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 4px;
-    }
-
-    figcaption {
-      margin-top: 0.75em;
-      font-size: 1.1em;
-    }
-
-    /* applied by the onmouseover handler */
-    .glow {
-      transform: scale(1.03);
-      box-shadow: 0 0 16px 4px #7fd4ff;
-    }
-
-    /* applied by the onfocus handler for keyboard users */
-    .focused {
-      outline: 4px solid #ffb347;
-      outline-offset: 4px;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
 </head>
-
 <body onload="addTabFocus()">
-
   <header>
+    <p class="kicker">JavaScript Events &amp; Accessibility</p>
     <h1>My Accessible Interactive Photo Gallery</h1>
-    <p>
-      Move your mouse over a photo to make it glow. Keyboard users: press
-      <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> to move between the
-      photos — each photo highlights with an orange outline when it receives
-      focus.
-    </p>
   </header>
 
-  <main>
-    <div class="gallery">
+  <div id="image" class="empty">Hover over an image below to display here.</div>
 
-      <figure onmouseover="addGlow(event)" onmouseleave="removeGlow(event)"
-              onfocus="addFocus(event)" onblur="removeFocus(event)">
-        <img src="images/sunrise.svg"
-             alt="Golden sun rising over three layers of dark mountain silhouettes">
-        <figcaption>Sunrise Over the Mountains</figcaption>
-      </figure>
+  <div class="thumbs">
+    <img class="preview"
+         alt="Golden sun rising over three layers of dark mountain silhouettes"
+         src="images/sunrise.svg"
+         onmouseover="upDate(this)" onmouseleave="unDo()"
+         onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview"
+         alt="Calm blue ocean under a pale sky with white wave crests rolling across the water"
+         src="images/ocean.svg"
+         onmouseover="upDate(this)" onmouseleave="unDo()"
+         onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview"
+         alt="Dark green pine forest at dusk with small stars appearing in the evening sky"
+         src="images/forest.svg"
+         onmouseover="upDate(this)" onmouseleave="unDo()"
+         onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview"
+         alt="City skyline at night with tall buildings and many small lit yellow windows"
+         src="images/city.svg"
+         onmouseover="upDate(this)" onmouseleave="unDo()"
+         onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview"
+         alt="Sand dunes in the desert with a pale sun low above the layered golden ridges"
+         src="images/desert.svg"
+         onmouseover="upDate(this)" onmouseleave="unDo()"
+         onfocus="upDate(this)" onblur="unDo()">
+    <img class="preview"
+         alt="Green and teal aurora ribbons shimmering in a night sky above smooth white snow hills"
+         src="images/aurora.svg"
+         onmouseover="upDate(this)" onmouseleave="unDo()"
+         onfocus="upDate(this)" onblur="unDo()">
+  </div>
 
-      <figure onmouseover="addGlow(event)" onmouseleave="removeGlow(event)"
-              onfocus="addFocus(event)" onblur="removeFocus(event)">
-        <img src="images/ocean.svg"
-             alt="Calm blue ocean under a pale sky with white wave crests rolling across the water">
-        <figcaption>Rolling Ocean Waves</figcaption>
-      </figure>
-
-      <figure onmouseover="addGlow(event)" onmouseleave="removeGlow(event)"
-              onfocus="addFocus(event)" onblur="removeFocus(event)">
-        <img src="images/forest.svg"
-             alt="Dark green pine forest at dusk with small stars appearing in the evening sky">
-        <figcaption>Pine Forest at Dusk</figcaption>
-      </figure>
-
-      <figure onmouseover="addGlow(event)" onmouseleave="removeGlow(event)"
-              onfocus="addFocus(event)" onblur="removeFocus(event)">
-        <img src="images/city.svg"
-             alt="City skyline at night with tall buildings and many small lit yellow windows">
-        <figcaption>City Skyline at Night</figcaption>
-      </figure>
-
-      <figure onmouseover="addGlow(event)" onmouseleave="removeGlow(event)"
-              onfocus="addFocus(event)" onblur="removeFocus(event)">
-        <img src="images/desert.svg"
-             alt="Sand dunes in the desert with a pale sun low above the layered golden ridges">
-        <figcaption>Desert Dunes</figcaption>
-      </figure>
-
-      <figure onmouseover="addGlow(event)" onmouseleave="removeGlow(event)"
-              onfocus="addFocus(event)" onblur="removeFocus(event)">
-        <img src="images/aurora.svg"
-             alt="Green and teal aurora ribbons shimmering in a night sky above smooth white snow hills">
-        <figcaption>Aurora Over the Snow</figcaption>
-      </figure>
-
-    </div>
-  </main>
-
-  <script>
-    /* ---------- Mouse events (from the earlier homework) ---------- */
-
-    /* evt.currentTarget is always the <figure> that carries the handler,
-       even if the mouse is over the <img> or <figcaption> inside it. */
-
-    function addGlow(evt) {
-      evt.currentTarget.classList.add("glow");
-      console.log("onmouseover fired on " + evt.currentTarget.tagName);
-    }
-
-    function removeGlow(evt) {
-      evt.currentTarget.classList.remove("glow");
-      console.log("onmouseleave fired on " + evt.currentTarget.tagName);
-    }
-
-    /* ---------- Keyboard events (new for this assignment) ---------- */
-
-    function addFocus(evt) {
-      evt.currentTarget.classList.add("focused");
-      console.log("onfocus fired on " + evt.currentTarget.tagName);
-    }
-
-    function removeFocus(evt) {
-      evt.currentTarget.classList.remove("focused");
-      console.log("onblur fired on " + evt.currentTarget.tagName);
-    }
-
-    /* ---------- Page-load event: add tabindex to every figure ---------- */
-
-    function addTabFocus() {
-      console.log("onload event fired - adding tabindex attributes to figures");
-      var figures = document.getElementsByTagName("figure");
-      for (var i = 0; i < figures.length; i++) {
-        figures[i].setAttribute("tabindex", "0");
-      }
-    }
-  </script>
-
+  <footer>Open the browser console (F12) to see the event logs from upDate(), unDo() and addTabFocus().</footer>
 </body>
 </html>
